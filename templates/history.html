@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto animate-float" style="animation-duration: 8s;">
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold mb-4">Prediction <span class="text-primary">History</span></h1>
+        <p class="text-gray-600 dark:text-gray-400">View recent price predictions made by users.</p>
+    </div>
+
+    <div class="glass-card rounded-3xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm">
+                        <th class="p-4 rounded-tl-xl font-semibold">Date</th>
+                        <th class="p-4 font-semibold">Brand</th>
+                        <th class="p-4 font-semibold">Processor</th>
+                        <th class="p-4 font-semibold">RAM / Storage</th>
+                        <th class="p-4 font-semibold">GPU</th>
+                        <th class="p-4 rounded-tr-xl font-semibold text-right">Predicted Price</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    {% for row in records %}
+                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors text-sm">
+                        <td class="p-4 text-gray-500 whitespace-nowrap">{{ row[11].split()[0] }}</td>
+                        <td class="p-4 font-bold">{{ row[1] }}</td>
+                        <td class="p-4">{{ row[5] }}</td>
+                        <td class="p-4">{{ row[2] }}GB / {{ row[3] }}GB SSD</td>
+                        <td class="p-4">{{ row[6] }}</td>
+                        <td class="p-4 font-bold text-right text-primary">₹ {{ "{:,.2f}".format(row[10]) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-gray-500">No predictions made yet. Be the first!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

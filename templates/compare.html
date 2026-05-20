@@ -1,0 +1,244 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto animate-float" style="animation-duration: 8s;">
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold mb-4">Compare <span class="text-primary">Two Laptops</span></h1>
+        <p class="text-gray-600 dark:text-gray-400">Select specifications for both laptops to compare their features and predicted prices side by side.</p>
+    </div>
+
+    <!-- Forms Section -->
+    <form action="{{ url_for('compare') }}" method="POST" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Laptop 1 Form -->
+        <div class="glass-card rounded-3xl p-8 border border-gray-200 dark:border-gray-700 relative">
+            <h2 class="text-xl font-bold mb-6 text-primary flex items-center gap-2">
+                <i class="fa-solid fa-laptop"></i> Laptop 1 Specifications
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Brand</label>
+                    <select name="l1_brand" required class="form-input">
+                        {% for brand in dropdowns['brands'] %}
+                            <option value="{{ brand }}">{{ brand }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Processor</label>
+                    <select name="l1_processor" required class="form-input">
+                        {% for processor in dropdowns['processors'] %}
+                            <option value="{{ processor }}">{{ processor }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">GPU</label>
+                    <select name="l1_gpu" required class="form-input">
+                        {% for gpu in dropdowns['gpus'] %}
+                            <option value="{{ gpu }}">{{ gpu }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Operating System</label>
+                    <select name="l1_os" required class="form-input">
+                        {% for os in dropdowns['oses'] %}
+                            <option value="{{ os }}">{{ os }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">RAM (GB)</label>
+                    <select name="l1_ram" required class="form-input">
+                        {% for ram in dropdowns['rams'] %}
+                            <option value="{{ ram }}">{{ ram }} GB</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">SSD (GB)</label>
+                    <select name="l1_ssd" required class="form-input">
+                        {% for ssd in dropdowns['ssds'] %}
+                            <option value="{{ ssd }}">{{ ssd }} GB</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">HDD (GB)</label>
+                    <select name="l1_hdd" required class="form-input">
+                        {% for hdd in dropdowns['hdds'] %}
+                            <option value="{{ hdd }}">{{ hdd }} GB</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Screen Size</label>
+                    <select name="l1_screen" required class="form-input">
+                        {% for screen in dropdowns['screens'] %}
+                            <option value="{{ screen }}">{{ screen }} inch</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Weight (kg)</label>
+                    <input type="number" name="l1_weight" min="1.0" max="3.5" step="0.1" value="2.0" class="form-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- Laptop 2 Form -->
+        <div class="glass-card rounded-3xl p-8 border border-gray-200 dark:border-gray-700 relative">
+            <h2 class="text-xl font-bold mb-6 text-secondary flex items-center gap-2">
+                <i class="fa-solid fa-laptop"></i> Laptop 2 Specifications
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Brand</label>
+                    <select name="l2_brand" required class="form-input">
+                        {% for brand in dropdowns['brands'] %}
+                            <option value="{{ brand }}" {% if loop.index == 2 %}selected{% endif %}>{{ brand }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Processor</label>
+                    <select name="l2_processor" required class="form-input">
+                        {% for processor in dropdowns['processors'] %}
+                            <option value="{{ processor }}">{{ processor }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">GPU</label>
+                    <select name="l2_gpu" required class="form-input">
+                        {% for gpu in dropdowns['gpus'] %}
+                            <option value="{{ gpu }}">{{ gpu }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Operating System</label>
+                    <select name="l2_os" required class="form-input">
+                        {% for os in dropdowns['oses'] %}
+                            <option value="{{ os }}">{{ os }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">RAM (GB)</label>
+                    <select name="l2_ram" required class="form-input">
+                        {% for ram in dropdowns['rams'] %}
+                            <option value="{{ ram }}">{{ ram }} GB</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">SSD (GB)</label>
+                    <select name="l2_ssd" required class="form-input">
+                        {% for ssd in dropdowns['ssds'] %}
+                            <option value="{{ ssd }}">{{ ssd }} GB</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">HDD (GB)</label>
+                    <select name="l2_hdd" required class="form-input">
+                        {% for hdd in dropdowns['hdds'] %}
+                            <option value="{{ hdd }}">{{ hdd }} GB</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Screen Size</label>
+                    <select name="l2_screen" required class="form-input">
+                        {% for screen in dropdowns['screens'] %}
+                            <option value="{{ screen }}">{{ screen }} inch</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500">Weight (kg)</label>
+                    <input type="number" name="l2_weight" min="1.0" max="3.5" step="0.1" value="2.0" class="form-input">
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 mt-4">
+            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all flex justify-center items-center gap-2">
+                <i class="fa-solid fa-right-left"></i> Compare Laptops
+            </button>
+        </div>
+    </form>
+
+    <!-- Results Section -->
+    {% if result %}
+    <div class="mt-12 glass-card rounded-3xl p-8 border border-gray-200 dark:border-gray-700">
+        <h2 class="text-2xl font-bold mb-6 text-center">Comparison <span class="text-primary">Summary</span></h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-gray-200 dark:border-gray-700 text-sm">
+                        <th class="p-4 font-semibold text-gray-500">Specification</th>
+                        <th class="p-4 font-bold text-primary text-center">Laptop 1</th>
+                        <th class="p-4 font-bold text-secondary text-center">Laptop 2</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">Brand</td>
+                        <td class="p-4 text-center font-bold">{{ result.l1.Brand }}</td>
+                        <td class="p-4 text-center font-bold">{{ result.l2.Brand }}</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">Processor</td>
+                        <td class="p-4 text-center">{{ result.l1.Processor }}</td>
+                        <td class="p-4 text-center">{{ result.l2.Processor }}</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">RAM</td>
+                        <td class="p-4 text-center font-semibold {% if result.l1.RAM_GB > result.l2.RAM_GB %}text-green-500{% endif %}">{{ result.l1.RAM_GB }} GB</td>
+                        <td class="p-4 text-center font-semibold {% if result.l2.RAM_GB > result.l1.RAM_GB %}text-green-500{% endif %}">{{ result.l2.RAM_GB }} GB</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">SSD Storage</td>
+                        <td class="p-4 text-center font-semibold {% if result.l1.SSD_GB > result.l2.SSD_GB %}text-green-500{% endif %}">{{ result.l1.SSD_GB }} GB</td>
+                        <td class="p-4 text-center font-semibold {% if result.l2.SSD_GB > result.l1.SSD_GB %}text-green-500{% endif %}">{{ result.l2.SSD_GB }} GB</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">HDD Storage</td>
+                        <td class="p-4 text-center">{{ result.l1.HDD_GB }} GB</td>
+                        <td class="p-4 text-center">{{ result.l2.HDD_GB }} GB</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">GPU</td>
+                        <td class="p-4 text-center">{{ result.l1.GPU }}</td>
+                        <td class="p-4 text-center">{{ result.l2.GPU }}</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">OS</td>
+                        <td class="p-4 text-center">{{ result.l1.OS }}</td>
+                        <td class="p-4 text-center">{{ result.l2.OS }}</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">Screen Size</td>
+                        <td class="p-4 text-center">{{ result.l1.Screen_Size_inch }} inch</td>
+                        <td class="p-4 text-center">{{ result.l2.Screen_Size_inch }} inch</td>
+                    </tr>
+                    <tr class="text-sm">
+                        <td class="p-4 font-semibold text-gray-500">Weight</td>
+                        <td class="p-4 text-center {% if result.l1.Weight_kg < result.l2.Weight_kg %}text-green-500{% endif %}">{{ result.l1.Weight_kg }} kg</td>
+                        <td class="p-4 text-center {% if result.l2.Weight_kg < result.l1.Weight_kg %}text-green-500{% endif %}">{{ result.l2.Weight_kg }} kg</td>
+                    </tr>
+                    <tr class="text-base font-bold bg-primary/5">
+                        <td class="p-4 font-bold text-gray-700 dark:text-gray-300">Predicted Price</td>
+                        <td class="p-4 text-center text-primary text-xl">₹ {{ "{:,.2f}".format(result.p1) }}</td>
+                        <td class="p-4 text-center text-secondary text-xl">₹ {{ "{:,.2f}".format(result.p2) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'layout.html' %}
+
+{% block title %}Brand Analytics & Intelligence — LapVantage AI{% endblock %}
+
+{% block description %}Analyze laptop brand distributions, pricing brackets, and statistical metrics across Asus, Apple, MSI, Razer, Dell, HP, Lenovo, and Acer.{% endblock %}
+
+{% block content %}
+<div class="space-y-16">
+    <!-- Header Section -->
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-secondary/10 border border-secondary/20 text-secondary font-bold text-sm">
+            <i class="fa-solid fa-chart-pie"></i> Brand Analytics Portal
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+            Market Intelligence & Pricing Brackets
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400">
+            Compare laptop brands based on real database records. Review average prices, market counts, and model distributions.
+        </p>
+    </div>
+
+    <!-- Brand Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for brand in brands %}
+        <div class="glass-card rounded-3xl p-6 border border-gray-200/50 dark:border-gray-800/50 relative overflow-hidden group flex flex-col justify-between h-[360px] feature-card">
+            <!-- Subtle background glowing accents matching brand status -->
+            <div class="absolute -top-16 -right-16 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+            
+            <div class="space-y-4 relative z-10">
+                <div class="flex justify-between items-start">
+                    <div class="w-12 h-12 rounded-2xl bg-gray-100 dark:bg-gray-800/60 border border-gray-200/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <i class="{{ brand.icon }} text-xl text-primary"></i>
+                    </div>
+                    <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-primary/10 text-primary font-bold">
+                        {{ brand.count }} models
+                    </span>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-extrabold text-gray-900 dark:text-white">{{ brand.name }}</h3>
+                    <p class="text-xs font-bold text-secondary uppercase tracking-wider mt-1">{{ brand.segment }}</p>
+                    <p class="text-gray-500 dark:text-gray-400 text-xs mt-3 leading-relaxed">
+                        {{ brand.desc }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Price Statistics Details -->
+            <div class="mt-6 pt-4 border-t border-gray-200/30 dark:border-gray-800/30 space-y-2 relative z-10">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400 text-xs font-medium">Average Valuation</span>
+                    <span class="font-extrabold text-gray-900 dark:text-white font-mono">₹{{ "{:,}".format(brand.avg_price) }}</span>
+                </div>
+                
+                <!-- Progress visualizer for min/max range -->
+                <div class="space-y-1">
+                    <div class="w-full bg-gray-200 dark:bg-gray-800 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-full rounded-full" style="width: {{ ((brand.avg_price - 30000) / 270000 * 100)|round }}%;"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-gray-400 font-semibold font-mono">
+                        <span>Min: ₹{{ "{:,}".format(brand.min_price) }}</span>
+                        <span>Max: ₹{{ "{:,}".format(brand.max_price) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Data Visualizations deep dive -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Brand Comparison boxplot -->
+        <div class="glass-card p-6 md:p-8 rounded-3xl border border-gray-200/50 dark:border-gray-800/50 space-y-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl text-gray-900 dark:text-white">Brand Price Distribution Analysis</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Statistical boxplot showing the median, quartile, and outlier values per brand.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white/80 dark:bg-slate-900/60 rounded-2xl p-3 border border-gray-200/30 dark:border-gray-800/30 flex items-center justify-center">
+                <img src="{{ url_for('static', filename='images/brand_vs_price.png') }}" alt="Brand vs Price Distribution Chart" class="w-full h-auto rounded-xl shadow-inner">
+            </div>
+
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <strong>Vantage Analytics Takeaway:</strong> Razer and Apple occupy the upper tier of valuation, showcasing compact price bands which indicate premium pricing. HP and Dell feature long outlier tails representing budget notebooks all the way to ultra-high-end workstation specs.
+            </p>
+        </div>
+
+        <!-- General Market Price Distribution -->
+        <div class="glass-card p-6 md:p-8 rounded-3xl border border-gray-200/50 dark:border-gray-800/50 space-y-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center">
+                    <i class="fa-solid fa-chart-area"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl text-gray-900 dark:text-white">General Price Distribution</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Frequency density mapping of overall notebook prices in our system database.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white/80 dark:bg-slate-900/60 rounded-2xl p-3 border border-gray-200/30 dark:border-gray-800/30 flex items-center justify-center">
+                <img src="{{ url_for('static', filename='images/price_distribution.png') }}" alt="General Laptop Price Density Chart" class="w-full h-auto rounded-xl shadow-inner">
+            </div>
+
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <strong>Vantage Analytics Takeaway:</strong> The laptop market exhibits a multimodal distribution profile, peaking around ₹1,10,000 to ₹1,40,000. This represents the primary purchase tier containing high-demand development, office, and standard computing systems.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

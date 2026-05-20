@@ -1,0 +1,84 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto space-y-10 animate-float" style="animation-duration: 9s;">
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold mb-4">Admin <span class="text-primary">Console</span></h1>
+        <p class="text-gray-600 dark:text-gray-400">Monitor system statistics, view user feedback, and manage database records.</p>
+    </div>
+
+    <!-- Quick Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-card p-6 rounded-2xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-primary/20 text-primary flex items-center justify-center text-xl">
+                <i class="fa-solid fa-calculator"></i>
+            </div>
+            <div>
+                <span class="block text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase">Total Predictions</span>
+                <span class="text-2xl font-bold">{{ stats[0] or 0 }}</span>
+            </div>
+        </div>
+        
+        <div class="glass-card p-6 rounded-2xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-secondary/20 text-secondary flex items-center justify-center text-xl">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <span class="block text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase">Average Pred. Price</span>
+                <span class="text-2xl font-bold">₹{{ "{:,.2f}".format(stats[1] or 0) }}</span>
+            </div>
+        </div>
+        
+        <div class="glass-card p-6 rounded-2xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <div>
+                <span class="block text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase">Feedback Received</span>
+                <span class="text-2xl font-bold">{{ contacts|length }}</span>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-gray-200 dark:border-gray-700 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-yellow-500/20 text-yellow-500 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <span class="block text-gray-500 dark:text-gray-400 text-xs font-semibold uppercase">System Status</span>
+                <span class="text-2xl font-bold text-green-500">Active</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Feedback Messages -->
+    <div class="glass-card rounded-3xl p-6 shadow-2xl border border-gray-200 dark:border-gray-700">
+        <h2 class="text-xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-envelope"></i> User Feedback Messages</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm">
+                        <th class="p-4 rounded-tl-xl font-semibold">Date</th>
+                        <th class="p-4 font-semibold">Name</th>
+                        <th class="p-4 font-semibold">Email</th>
+                        <th class="p-4 rounded-tr-xl font-semibold">Message</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    {% for row in contacts %}
+                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors text-sm">
+                        <td class="p-4 text-gray-500 whitespace-nowrap">{{ row[4] }}</td>
+                        <td class="p-4 font-bold">{{ row[1] }}</td>
+                        <td class="p-4 text-primary">{{ row[2] }}</td>
+                        <td class="p-4 max-w-md truncate">{{ row[3] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="p-8 text-center text-gray-500">No feedback messages received yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

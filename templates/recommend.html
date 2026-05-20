@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto animate-float" style="animation-duration: 8s;">
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold mb-4">Laptop <span class="text-primary">Recommendation Engine</span></h1>
+        <p class="text-gray-600 dark:text-gray-400">Enter your budget and choose your use case to find the best matching laptops within your price range.</p>
+    </div>
+
+    <!-- Recommendation Request Form -->
+    <div class="glass-card rounded-3xl p-8 max-w-2xl mx-auto border border-gray-200 dark:border-gray-700 mb-12">
+        <form action="{{ url_for('recommend') }}" method="POST" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Your Budget (INR)</label>
+                    <input type="number" name="budget" min="20000" max="300000" step="5000" value="{{ budget or 60000 }}" required class="form-input" placeholder="e.g. 60000">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">Primary Use Case</label>
+                    <select name="use_case" required class="form-input">
+                        <option value="Office/Student" {% if use_case == 'Office/Student' %}selected{% endif %}>Office / Student (Everyday Use)</option>
+                        <option value="Gaming" {% if use_case == 'Gaming' %}selected{% endif %}>Gaming (High GPU demand)</option>
+                        <option value="Development" {% if use_case == 'Development' %}selected{% endif %}>Software Development / Coding</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.01] transition-all flex justify-center items-center gap-2">
+                <i class="fa-solid fa-lightbulb"></i> Find Recommendations
+            </button>
+        </form>
+    </div>
+
+    <!-- Results Section -->
+    {% if budget %}
+    <div>
+        <h2 class="text-2xl font-bold mb-6 text-center">Top Laptops Under <span class="text-primary">₹{{ "{:,.0f}".format(budget) }}</span> for <span class="text-secondary">{{ use_case }}</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for laptop in recommendations %}
+            <div class="glass-card rounded-2xl p-6 border border-gray-200 dark:border-gray-700 hover:scale-105 transition-all flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold">{{ laptop.Brand }}</span>
+                        <span class="text-lg font-bold text-primary">₹{{ "{:,.0f}".format(laptop.Price_INR) }}</span>
+                    </div>
+                    
+                    <h3 class="font-bold text-xl mb-3 text-gray-900 dark:text-white">{{ laptop.Processor }}</h3>
+                    
+                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-2 mb-6">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-memory text-primary w-4"></i> {{ laptop.RAM_GB }} GB RAM</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-hard-drive text-primary w-4"></i> {% if laptop.SSD_GB > 0 %}{{ laptop.SSD_GB }} GB SSD{% endif %}{% if laptop.HDD_GB > 0 %} + {{ laptop.HDD_GB }} GB HDD{% endif %}</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-gamepad text-primary w-4"></i> {{ laptop.GPU }}</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-window-maximize text-primary w-4"></i> {{ laptop.OS }}</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-arrows-left-right text-primary w-4"></i> {{ laptop.Screen_Size_inch }} inch | {{ laptop.Weight_kg }} kg</li>
+                    </ul>
+                </div>
+                
+                <a href="{{ url_for('predict') }}" class="w-full py-2 bg-gray-100 dark:bg-gray-700 hover:bg-primary hover:text-white rounded-lg text-sm font-bold text-center block transition-all">
+                    Analyze Specs
+                </a>
+            </div>
+            {% else %}
+            <div class="col-span-full text-center p-8 bg-gray-100 dark:bg-gray-800/50 rounded-2xl">
+                <i class="fa-solid fa-circle-exclamation text-4xl text-gray-400 mb-2"></i>
+                <p class="text-gray-500">No laptops found matching the criteria under this budget. Try increasing your budget or changing the use case!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

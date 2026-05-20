@@ -1,0 +1,171 @@
+/* Premium Styles for LapVantage AI Laptop Intelligence System */
+
+:root {
+    --transition-speed: 0.3s;
+    --ease-curve: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glassmorphism Utilities */
+.glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+    transition: all var(--transition-speed) var(--ease-curve);
+}
+
+.dark .glass-card {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.4);
+}
+
+.dark .glass-nav {
+    background: rgba(11, 15, 25, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animations */
+@keyframes pulse-slow {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.04); opacity: 0.4; }
+}
+.animate-pulse-slow {
+    animation: pulse-slow 10s infinite ease-in-out;
+}
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+.animate-float {
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.25s var(--ease-curve) forwards;
+}
+
+/* Glowing text */
+.glow-text {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+.dark .glow-text {
+    text-shadow: 0 0 30px rgba(59, 130, 246, 0.45);
+}
+
+/* Form Input (Pure CSS - browser safe) */
+.form-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    padding: 0.875rem 1rem;
+    color: #1f2937;
+    font-size: 0.875rem;
+    font-weight: 500;
+    outline: none;
+    transition: all var(--transition-speed) var(--ease-curve);
+}
+
+.dark .form-input {
+    background-color: rgba(17, 24, 39, 0.5);
+    border-color: rgba(75, 85, 99, 0.5);
+    color: #f3f4f6;
+}
+
+.form-input:focus {
+    background-color: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.dark .form-input:focus {
+    background-color: #111827;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+/* Option dropdown styling fallback */
+.form-input option {
+    background-color: #ffffff;
+    color: #1f2937;
+}
+.dark .form-input option {
+    background-color: #111827;
+    color: #f3f4f6;
+}
+
+/* Feature Card Hover Effects */
+.feature-card {
+    transition: all var(--transition-speed) var(--ease-curve);
+}
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+.dark .feature-card:hover {
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 15px 0 rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Range Slider Styling */
+input[type="range"]::-webkit-slider-runnable-track {
+    background: rgba(229, 231, 235, 0.8);
+    height: 8px;
+    border-radius: 4px;
+}
+.dark input[type="range"]::-webkit-slider-runnable-track {
+    background: rgba(31, 41, 55, 0.8);
+}
+input[type="range"]::-webkit-slider-thumb {
+    margin-top: -4px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(203, 213, 225, 0.7);
+    border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.7);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.9);
+}
+
+/* Custom transitions for navbar links */
+.nav-link {
+    transition: color 0.2s var(--ease-curve), background-color 0.2s var(--ease-curve);
+}
+
+@keyframes spin-reverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+.animate-reverse-spin {
+    animation: spin-reverse 1.5s linear infinite;
+}

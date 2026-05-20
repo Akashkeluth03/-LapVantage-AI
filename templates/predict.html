@@ -1,0 +1,391 @@
+{% extends 'layout.html' %}
+
+{% block title %}Laptop Valuation Portal — LapVantage AI{% endblock %}
+
+{% block description %}Input your laptop hardware specifications (processor, GPU, RAM, SSD, HDD, screen size) to calculate a machine learning market price estimate.{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-10">
+    <div class="text-center space-y-3">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm">
+            <i class="fa-solid fa-calculator"></i> Real-time Estimations
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">Calculate Laptop Valuation</h1>
+        <p class="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
+            Input hardware specifications below. Our Random Forest algorithm will calculate a fair market value estimate.
+        </p>
+    </div>
+
+    <!-- Predictor Card Container -->
+    <div class="glass-card rounded-3xl p-6 md:p-10 border border-gray-200/50 dark:border-gray-800/50 relative overflow-hidden shadow-2xl">
+        <!-- Accent Glow elements inside card -->
+        <div class="absolute top-0 right-0 -mt-24 -mr-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-24 -ml-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <form id="predictForm" action="{{ url_for('predict') }}" method="POST" class="relative z-10 space-y-8">
+            
+            <!-- Section 1: Brand & Specs -->
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-laptop text-primary text-xs"></i> 01. Brand & Display Specs
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Brand -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">Brand Name</label>
+                        <div class="relative">
+                            <select name="brand" required class="form-input pr-10">
+                                <option value="" disabled selected>Select Brand</option>
+                                {% for brand in dropdowns['brands'] %}
+                                    <option value="{{ brand }}">{{ brand }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-tag text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen Size -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">Screen Size</label>
+                        <div class="relative">
+                            <select name="screen" required class="form-input pr-10">
+                                <option value="" disabled selected>Select Screen Size</option>
+                                {% for screen in dropdowns['screens'] %}
+                                    <option value="{{ screen }}">{{ screen }} inch</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-expand text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OS -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">Operating System</label>
+                        <div class="relative">
+                            <select name="os" required class="form-input pr-10">
+                                <option value="" disabled selected>Select OS</option>
+                                {% for os in dropdowns['oses'] %}
+                                    <option value="{{ os }}">{{ os }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-window-maximize text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Computing Architecture -->
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-microchip text-secondary text-xs"></i> 02. Computing Architecture
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Processor -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">CPU Processor</label>
+                        <div class="relative">
+                            <select name="processor" required class="form-input pr-10">
+                                <option value="" disabled selected>Select Processor</option>
+                                {% for processor in dropdowns['processors'] %}
+                                    <option value="{{ processor }}">{{ processor }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-cpu text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GPU -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">Graphics GPU</label>
+                        <div class="relative">
+                            <select name="gpu" required class="form-input pr-10">
+                                <option value="" disabled selected>Select GPU</option>
+                                {% for gpu in dropdowns['gpus'] %}
+                                    <option value="{{ gpu }}">{{ gpu }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-cube text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAM -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">RAM Allocation</label>
+                        <div class="relative">
+                            <select name="ram" required class="form-input pr-10">
+                                <option value="" disabled selected>Select RAM</option>
+                                {% for ram in dropdowns['rams'] %}
+                                    <option value="{{ ram }}">{{ ram }} GB DDR</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-memory text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Storage & Form Factor -->
+            <div class="space-y-4">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+                    <i class="fa-solid fa-database text-accent text-xs"></i> 03. Storage & Weight
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- SSD -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">Solid State Drive (SSD)</label>
+                        <div class="relative">
+                            <select name="ssd" required class="form-input pr-10">
+                                <option value="" disabled selected>Select SSD Capacity</option>
+                                {% for ssd in dropdowns['ssds'] %}
+                                    <option value="{{ ssd }}">{{ ssd }} GB SSD</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-server text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HDD -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">Hard Disk Drive (HDD)</label>
+                        <div class="relative">
+                            <select name="hdd" required class="form-input pr-10">
+                                <option value="" disabled selected>Select HDD Capacity</option>
+                                {% for hdd in dropdowns['hdds'] %}
+                                    <option value="{{ hdd }}">{{ hdd }} GB HDD</option>
+                                {% endfor %}
+                            </select>
+                            <div class="absolute right-3 top-3.5 text-gray-400 pointer-events-none">
+                                <i class="fa-solid fa-compact-disc text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weight Slider -->
+                    <div class="md:col-span-2 space-y-3 pt-2">
+                        <div class="flex justify-between items-center">
+                            <label class="block text-sm font-bold text-gray-700 dark:text-gray-300">System Weight (kg)</label>
+                            <span id="weightVal" class="font-bold font-mono text-sm bg-primary/10 border border-primary/20 text-primary px-3 py-1 rounded-xl">2.0 kg</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <input type="range" name="weight" min="1.0" max="3.5" step="0.1" value="2.0" class="w-full h-2 rounded-lg bg-gray-200 dark:bg-gray-800 accent-primary cursor-pointer" oninput="document.getElementById('weightVal').innerText = this.value + ' kg'">
+                        </div>
+                        <div class="flex justify-between text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+                            <span>Ultra Light (1.0 kg)</span>
+                            <span>Standard (2.0 kg)</span>
+                            <span>Heavy Rig (3.5 kg)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit button -->
+            <div class="pt-6">
+                <button type="submit" class="w-full py-4.5 rounded-2xl bg-gradient-to-r from-primary via-secondary to-accent text-white font-extrabold text-lg shadow-lg hover:shadow-primary/20 hover:scale-[1.01] active:scale-[0.99] transition-all flex justify-center items-center gap-2.5 group">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lg group-hover:rotate-12 transition-transform"></i> Run Valuation Engine
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Dynamic Valuation Result Card -->
+    <div id="result-placeholder" class="hidden mt-10"></div>
+</div>
+
+<script>
+document.getElementById('predictForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const button = form.querySelector('button[type="submit"]');
+    const origButtonText = button.innerHTML;
+    const resultPlaceholder = document.getElementById('result-placeholder');
+    
+    // Set loading state
+    resultPlaceholder.innerHTML = `
+        <div class="glass-card rounded-3xl p-8 border border-gray-200/50 dark:border-gray-800/50 shadow-2xl flex flex-col items-center justify-center text-center space-y-6 animate-fade-in py-16">
+            <div class="relative w-20 h-20">
+                <div class="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-t-primary animate-spin"></div>
+                <div class="absolute inset-2 rounded-full border-4 border-secondary/20"></div>
+                <div class="absolute inset-2 rounded-full border-4 border-t-secondary border-b-secondary animate-reverse-spin"></div>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-xl font-bold text-gray-850 dark:text-white">Calculating AI Valuation Matrix</h4>
+                <p class="text-xs text-gray-400 dark:text-gray-500 font-mono tracking-widest uppercase animate-pulse">Running Random Forest Engine...</p>
+            </div>
+        </div>
+    `;
+    resultPlaceholder.classList.remove('hidden');
+    
+    // IMPORTANT: Capture form data BEFORE disabling inputs (disabled fields are excluded from FormData)
+    const formData = new FormData(form);
+    
+    // Disable inputs after capturing data
+    const inputs = form.querySelectorAll('select, input');
+    inputs.forEach(el => el.disabled = true);
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Processing Valuation...';
+    
+    // Smooth scroll to result placeholder
+    resultPlaceholder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    
+    // Fetch prediction from server
+    fetch("{{ url_for('predict') }}", {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (!response.ok) throw new Error('Prediction API failed');
+        return response.json();
+    })
+    .then(data => {
+        if (!data.success) throw new Error(data.error || 'Prediction failed');
+        
+        // Calculate progress percentage for visual bar
+        let ratio = data.price / data.market_price;
+        let progressPct = Math.min(Math.max((ratio - 0.7) / 0.6 * 100, 10), 90);
+        
+        let badgeClass = "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20";
+        let progressBgClass = "bg-gradient-to-r from-emerald-500 to-primary";
+        if (data.status_badge === "Premium Priced") {
+            badgeClass = "bg-amber-500/10 text-amber-500 border border-amber-500/20";
+            progressBgClass = "bg-gradient-to-r from-primary to-amber-500";
+        } else if (data.status_badge === "Fair Deal") {
+            badgeClass = "bg-blue-500/10 text-blue-500 border border-blue-500/20";
+            progressBgClass = "bg-gradient-to-r from-emerald-500 via-blue-500 to-indigo-500";
+        }
+        
+        // Dynamic styling for price differences
+        let diffColor = "text-emerald-500";
+        let diffIcon = "fa-circle-arrow-down";
+        if (data.difference < 0) {
+            diffColor = "text-amber-500";
+            diffIcon = "fa-circle-arrow-up";
+        } else if (data.difference === 0) {
+            diffColor = "text-gray-400";
+            diffIcon = "fa-circle-check";
+        }
+
+        // Render result card with smooth transitions
+        setTimeout(() => {
+            resultPlaceholder.innerHTML = `
+                <div class="glass-card rounded-3xl p-6 md:p-10 border border-gray-200/50 dark:border-gray-800/50 shadow-2xl relative overflow-hidden space-y-8 animate-fade-in">
+                    <!-- Accent Glow background elements -->
+                    <div class="absolute -top-24 -left-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <!-- Header with Badge -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Laptop Valuation Report</h2>
+                        </div>
+                        <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${badgeClass} inline-block">
+                            ${data.status_badge}
+                        </span>
+                    </div>
+
+                    <!-- Laptop Image Display -->
+                    <div class="flex flex-col items-center justify-center p-6 bg-white/40 dark:bg-slate-900/40 rounded-3xl border border-gray-200/20 max-w-lg mx-auto relative overflow-hidden group">
+                        <img id="laptop-result-image" src="${data.image_url}" alt="${data.model_name}" class="h-44 md:h-52 object-contain transform group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1496181130204-7552cc1524e2?auto=format&fit=crop&w=800&q=80';">
+                    </div>
+
+                    <!-- Laptop Name & Details -->
+                    <div class="text-center space-y-1">
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white">${data.model_name}</h3>
+                        <p class="text-xs text-gray-400 dark:text-gray-500 font-semibold font-mono uppercase tracking-wider">Prediction Engine Confidence: ${data.confidence}%</p>
+                    </div>
+
+                    <!-- Prices comparison grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- AI Predicted Price -->
+                        <div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-2xl border border-primary/20 text-center relative overflow-hidden">
+                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5">AI Predicted Price</span>
+                            <span class="text-3xl md:text-4xl font-extrabold text-primary font-mono">₹${parseInt(data.price).toLocaleString('en-IN')}</span>
+                        </div>
+
+                        <!-- Estimated Market Price -->
+                        <div class="bg-secondary/5 dark:bg-secondary/10 p-6 rounded-2xl border border-secondary/20 text-center relative overflow-hidden">
+                            <span class="block text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1.5">Estimated Market Price</span>
+                            <span class="text-3xl md:text-4xl font-extrabold text-secondary font-mono">₹${parseInt(data.market_price).toLocaleString('en-IN')}</span>
+                        </div>
+                    </div>
+
+                    <!-- Difference Analysis and Progress visualization -->
+                    <div class="space-y-4 pt-4 border-t border-gray-200/30 dark:border-gray-800/30">
+                        <div class="flex justify-between items-center text-sm md:text-base">
+                            <span class="font-bold text-gray-600 dark:text-gray-400">Valuation Difference Analysis</span>
+                            <span class="font-extrabold font-mono ${diffColor} flex items-center gap-1.5">
+                                <i class="fa-solid ${diffIcon}"></i> ${data.diff_analysis}
+                            </span>
+                        </div>
+
+                        <!-- Comparison Bar visualization -->
+                        <div class="space-y-1.5">
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 h-2.5 rounded-full overflow-hidden relative">
+                                <div class="h-full rounded-full ${progressBgClass}" style="width: ${progressPct}%"></div>
+                            </div>
+                            <div class="flex justify-between text-[9px] md:text-[10px] text-gray-400 font-extrabold uppercase tracking-widest">
+                                <span>Optimal Value (70%)</span>
+                                <span>Market Fair (100%)</span>
+                                <span>Premium Pricing (130%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Short AI-generated insight -->
+                    <div class="p-5 bg-accent/5 dark:bg-accent/10 border-l-4 border-accent rounded-r-2xl space-y-1">
+                        <h4 class="font-bold text-accent text-xs uppercase tracking-widest flex items-center gap-1.5">
+                            <i class="fa-solid fa-brain"></i> AI Insight & Evaluation
+                        </h4>
+                        <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed font-semibold italic">
+                            "${data.ai_insight}"
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            // Re-enable form inputs
+            inputs.forEach(el => el.disabled = false);
+            button.disabled = false;
+            button.innerHTML = origButtonText;
+            
+            // Scroll to the result card smoothly
+            resultPlaceholder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 1200); // Slight delay for realistic loading experience
+    })
+    .catch(error => {
+        console.error(error);
+        resultPlaceholder.innerHTML = `
+            <div class="glass-card rounded-3xl p-6 border border-red-500/20 dark:border-red-500/30 bg-red-500/5 text-center space-y-4 animate-fade-in">
+                <i class="fa-solid fa-circle-exclamation text-red-500 text-4xl"></i>
+                <h4 class="text-xl font-bold text-red-500">Valuation Failed</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400">Unable to calculate prediction. Please ensure all hardware values are correctly selected.</p>
+            </div>
+        `;
+        inputs.forEach(el => el.disabled = false);
+        button.disabled = false;
+        button.innerHTML = origButtonText;
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto space-y-12 animate-float" style="animation-duration: 7s;">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold mb-4">About The <span class="text-primary">Project</span></h1>
+        <p class="text-gray-600 dark:text-gray-400">Deep dive into the architecture, methodology, and algorithms behind PredictAI.</p>
+    </div>
+
+    <!-- Abstract & Problem Statement -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="glass-card p-8 rounded-3xl border border-gray-200 dark:border-gray-700">
+            <h2 class="text-2xl font-bold mb-4 text-primary"><i class="fa-solid fa-file-lines mr-2"></i>Project Abstract</h2>
+            <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                The "AI-Based Laptop Price Prediction System" is a machine learning web application designed to help consumers and retailers estimate laptop prices based on hardware specifications. By utilizing advanced regression techniques, the system learns complex non-linear relationships between components (RAM, GPU, CPU) and market price.
+            </p>
+            <h2 class="text-2xl font-bold mb-4 mt-6 text-primary"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Problem Statement</h2>
+            <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                With rapid technological advancements, laptop prices fluctuate wildly based on minor specification changes. Buyers often struggle to determine if a laptop is fairly priced. This system solves that by providing an objective, AI-driven price estimate.
+            </p>
+        </div>
+
+        <!-- Algorithms -->
+        <div class="glass-card p-8 rounded-3xl border border-gray-200 dark:border-gray-700">
+            <h2 class="text-2xl font-bold mb-4 text-secondary"><i class="fa-solid fa-code mr-2"></i>Algorithms Used</h2>
+            <div class="space-y-4">
+                <div class="p-4 bg-white/50 dark:bg-gray-800/50 rounded-xl">
+                    <h3 class="font-bold text-gray-900 dark:text-white">1. Random Forest Regressor (Main Model)</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">An ensemble learning method that operates by constructing a multitude of decision trees at training time. It effectively handles non-linear data and prevents overfitting.</p>
+                </div>
+                <div class="p-4 bg-white/50 dark:bg-gray-800/50 rounded-xl">
+                    <h3 class="font-bold text-gray-900 dark:text-white">2. Linear Regression (Baseline)</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Used as a comparative baseline to demonstrate the non-linear nature of laptop pricing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Visualizations -->
+    <div class="glass-card p-8 rounded-3xl border border-gray-200 dark:border-gray-700">
+        <h2 class="text-2xl font-bold mb-6 text-center"><i class="fa-solid fa-chart-pie mr-2"></i>Data Insights & Visualizations</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-2 shadow-sm border border-gray-100 dark:border-gray-700">
+                <img src="{{ url_for('static', filename='images/correlation_heatmap.png') }}" alt="Correlation Heatmap" class="w-full h-auto rounded-lg">
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-2 shadow-sm border border-gray-100 dark:border-gray-700">
+                <img src="{{ url_for('static', filename='images/brand_vs_price.png') }}" alt="Brand vs Price" class="w-full h-auto rounded-lg">
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-2 shadow-sm border border-gray-100 dark:border-gray-700">
+                <img src="{{ url_for('static', filename='images/ram_vs_price.png') }}" alt="RAM vs Price" class="w-full h-auto rounded-lg">
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-2 shadow-sm border border-gray-100 dark:border-gray-700">
+                <img src="{{ url_for('static', filename='images/price_distribution.png') }}" alt="Price Distribution" class="w-full h-auto rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <!-- System Architecture Pipeline -->
+    <div class="glass-card p-8 rounded-3xl border border-gray-200 dark:border-gray-700 text-center">
+        <h2 class="text-2xl font-bold mb-8"><i class="fa-solid fa-sitemap mr-2"></i>System Architecture</h2>
+        <div class="flex flex-wrap justify-center items-center gap-4 text-sm font-semibold">
+            <span class="px-4 py-2 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-lg shadow">Dataset</span>
+            <i class="fa-solid fa-arrow-right text-gray-400"></i>
+            <span class="px-4 py-2 bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 rounded-lg shadow">Data Cleaning</span>
+            <i class="fa-solid fa-arrow-right text-gray-400"></i>
+            <span class="px-4 py-2 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 rounded-lg shadow">Label Encoding & Scaling</span>
+            <i class="fa-solid fa-arrow-right text-gray-400"></i>
+            <span class="px-4 py-2 bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200 rounded-lg shadow">Train/Test Split</span>
+            <i class="fa-solid fa-arrow-right text-gray-400"></i>
+            <span class="px-4 py-2 bg-rose-100 text-rose-800 dark:bg-rose-900 dark:text-rose-200 rounded-lg shadow">Random Forest</span>
+            <i class="fa-solid fa-arrow-right text-gray-400"></i>
+            <span class="px-4 py-2 bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 rounded-lg shadow">Flask Web App</span>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

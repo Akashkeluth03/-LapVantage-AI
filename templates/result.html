@@ -1,0 +1,81 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto animate-float" style="animation-duration: 5s;">
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold mb-4">Prediction <span class="text-primary">Result</span></h1>
+        <p class="text-gray-600 dark:text-gray-400">Here is the estimated market price for your selected laptop configuration.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Price Card -->
+        <div class="lg:col-span-1">
+            <div class="glass-card rounded-3xl p-8 shadow-2xl h-full flex flex-col justify-center items-center text-center relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <i class="fa-solid fa-tags text-5xl text-primary mb-6"></i>
+                <h3 class="text-gray-500 dark:text-gray-400 font-medium mb-2">Estimated Price</h3>
+                <div class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary glow-text mb-4">
+                    ₹ {{ "{:,.2f}".format(price) }}
+                </div>
+                
+                <div class="mt-4 px-4 py-2 bg-green-500/10 text-green-600 dark:text-green-400 rounded-full text-sm font-semibold flex items-center gap-2 border border-green-500/20">
+                    <i class="fa-solid fa-check-circle"></i> {{ confidence }}% Confidence
+                </div>
+                
+                <p class="text-sm text-gray-500 dark:text-gray-500 mt-6 mt-auto">
+                    *Prices are estimates based on market trends and AI modeling. Actual retail prices may vary.
+                </p>
+            </div>
+        </div>
+
+        <!-- Specs Card -->
+        <div class="lg:col-span-2">
+            <div class="glass-card rounded-3xl p-8 shadow-2xl border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold">Selected Specifications</h2>
+                    <a href="{{ url_for('predict') }}" class="text-sm text-primary hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-pen-to-square"></i> Modify
+                    </a>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-y-6 gap-x-4">
+                    {% for key, value in specs.items() %}
+                    <div class="bg-white/40 dark:bg-gray-800/40 p-4 rounded-xl border border-gray-200/50 dark:border-gray-700/50">
+                        <span class="block text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">{{ key.replace('_', ' ') }}</span>
+                        <span class="block font-bold text-gray-900 dark:text-gray-100">
+                            {{ value }}{% if 'GB' in key %} GB{% elif 'inch' in key %} inch{% elif 'kg' in key %} kg{% endif %}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Recommendation -->
+                <div class="mt-8 p-4 bg-primary/10 border-l-4 border-primary rounded-r-xl">
+                    <h4 class="font-bold text-primary mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb"></i> AI Recommendation
+                    </h4>
+                    <p class="text-sm text-gray-700 dark:text-gray-300">
+                        Based on your selection of <strong>{{ specs['Brand'] }}</strong> with <strong>{{ specs['Processor'] }}</strong> and <strong>{{ specs['RAM_GB'] }}GB RAM</strong>, this is an excellent configuration for 
+                        {% if specs['RAM_GB'] >= 16 and ('RTX' in specs['GPU'] or 'RX' in specs['GPU'] or 'Apple GPU' in specs['GPU']) %}
+                            heavy gaming, video editing, and demanding workloads.
+                        {% elif specs['RAM_GB'] >= 8 %}
+                            everyday tasks, office work, and light multitasking.
+                        {% else %}
+                            basic web browsing and media consumption. Consider upgrading to 8GB+ RAM for better performance.
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="mt-6 flex justify-end">
+                    <button onclick="window.print()" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> Print Result
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
